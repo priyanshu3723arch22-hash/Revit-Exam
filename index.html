@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revit ACP Practice Exams</title>
+<meta name="theme-color" content="#1d4f91">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revit Exam">
+<link rel="icon" href="icon-192.png">
+<style>
+/* VOICE: calm exam booth, clinical and encouraging.
+   IDEA: an OMR answer sheet: thirty bubbles on the home page, one bubble row per question.
+   PICTURE: the 30-paper answer-sheet grid; in a paper, the question card itself.
+   COLOUR/TYPE: white sheet, ink, one deep blueprint blue; green/red only for marking. IBM Plex Sans.
+   LAYOUT: one column up to 980px; sticky exam bar; results lead with the score. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1319);--sheet:light-dark(#fff,#171c24);--ink:light-dark(#14181f,#e8ecf2);--mute:light-dark(#5a6372,#9aa4b4);--line:light-dark(#dde3ec,#2a3240);--acc:light-dark(#1d4f91,#79a8ec);--accs:light-dark(#e8f0fb,#1b2a40);--ok:light-dark(#1d7a48,#5fd197);--oks:light-dark(#e6f4ec,#14301f);--bad:light-dark(#b42318,#ff8a80);--bads:light-dark(#fdecea,#3a1a18);--warn:light-dark(#9a6200,#f1b54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+.mute{color:var(--mute)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1319)}
+.btn:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap" style="padding-top:40px"><h1>Revit ACP Practice Exams</h1><p class="mute">Loading the 30 papers…</p></div></div>
+
+<style>
+.top{padding:36px 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);min-height:112px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tile .d{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.bub{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;font-weight:700}
+.bub.done{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1319)}
+.bub.prog{border-color:var(--acc);background:var(--accs)}
+.tile .f{font-size:13px;color:var(--mute)}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;background:var(--acc)}
+.meter i.ok{background:var(--ok)}.meter i.bad{background:var(--bad)}
+.tile .s{font-size:13px;font-weight:600;white-space:nowrap}
+.weak{width:100%;border-collapse:collapse;font-size:15px}
+.weak td,.weak th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+.weak th{font-size:13px;color:var(--mute);font-weight:600}
+.weak td.n{text-align:right;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:10px 0 40px}
+</style>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--sheet);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.bar .t{font-weight:700;font-size:18px;margin-right:auto}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:6px 12px;border-radius:8px;background:var(--accs);white-space:nowrap}
+.clock.over{background:var(--bads);color:var(--bad)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.nav button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--sheet);font-size:14px;font-weight:600;position:relative}
+.nav button.ans{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1319)}
+.nav button.cur{outline:3px solid var(--acc);outline-offset:2px}
+.nav button.mk::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--warn);border:2px solid var(--sheet)}
+.nav button.r-ok{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.nav button.r-bad{background:var(--bads);border-color:var(--bad);color:var(--bad)}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
+.q{font-size:18px;line-height:1.5;margin:0 0 6px;font-weight:500}
+.qmeta{font-size:13px;color:var(--mute);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--sheet);min-height:52px;line-height:1.45}
+.opt .k{width:28px;height:28px;flex:none;border:2px solid var(--mute);display:grid;place-items:center;font-weight:700;font-size:13px;border-radius:50%}
+.opt.sq .k{border-radius:6px}
+.opt.on{border-color:var(--acc);background:var(--accs)}
+.opt.on .k{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1319)}
+.opt.good{border-color:var(--ok);background:var(--oks)}
+.opt.wrong{border-color:var(--bad);background:var(--bads)}
+.opt .tag{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;padding-left:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pair select{min-height:44px;font-size:16px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--sheet);width:100%}
+.pair select.good{border-color:var(--ok)}.pair select.wrong{border-color:var(--bad)}
+.bank{display:grid;gap:6px;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--accs);font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 40px}
+.acts .sp{margin-left:auto}
+.mkbtn.on{border-color:var(--warn);color:var(--warn)}
+.why{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.acts .sp{margin-left:0}.bar .t{font-size:16px;width:100%}}
+</style>
+
+<style>
+.score{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.ring{width:150px;height:150px;flex:none}
+.big{font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1}
+.verdict{font-size:18px;font-weight:600;margin-top:6px}
+.doms{display:grid;gap:10px;margin-top:6px}
+.dom{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.dom .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--sheet)}
+.tabs button.on{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.rev{border-left:5px solid var(--ok)}
+.rev.x{border-left-color:var(--bad)}
+.hist{font-size:14px;color:var(--mute);margin-top:8px}
+.dlg{position:fixed;inset:0;background:rgba(10,14,20,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.dlg .sheet{max-width:440px;width:100%;margin:0}
+@media(max-width:600px){.dom{grid-template-columns:1fr 3.5em}.dom .m{grid-column:1/-1;order:3}}
+</style>
+
+<script>
+{
+const DN={1:'Modeling',2:'Documentation',3:'Collaboration',4:'Project standards',5:'Information analysis'};
+const L='ABCDE', LIMIT=3600, PASS=80;
+let P=[], S={}, cur={day:0,i:0,filter:'all'}, tick=null, mode='local', uid=null, col=null;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- storage: account db when available, browser as cache ---------- */
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rec=d=>S[d]||(S[d]={draft:null,attempts:[]});
+const chains={}, timers={};
+function save(d){
+  lsSet('acp-sim',S);
+  if(!col)return;
+  clearTimeout(timers[d]);
+  timers[d]=setTimeout(()=>{
+    const body=JSON.parse(JSON.stringify(rec(d)));
+    chains[d]=(chains[d]||Promise.resolve()).then(()=>col.doc('p'+d).set(body)).catch(e=>{
+      if(e&&e.code==='quota_exceeded'){mode='local';render()}
+    });
+  },700);
+}
+async function connect(){
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    uid=await user.id(); if(!uid)return;
+    col=db.collection('data/users/'+uid);
+    const snap=await col.get();
+    snap.docs.forEach(doc=>{const m=/^p(\d+)$/.exec(doc.id);if(m&&doc.exists){const v=doc.data();S[m[1]]={draft:v.draft||null,attempts:Array.isArray(v.attempts)?v.attempts:[]}}});
+    // push anything only stored in this browser
+    const loc=lsGet('acp-sim')||{};
+    Object.keys(loc).forEach(d=>{const a=loc[d],b=S[d];if(!a||!(a.draft||(a.attempts||[]).length))return;if(!b||(a.attempts||[]).length>(b.attempts||[]).length){S[d]=a;save(d)}});
+    mode='account'; lsSet('acp-sim',S); render();
+  }catch(e){}
+}
+
+/* ---------- scoring ---------- */
+const same=(a,b)=>Array.isArray(b)?Array.isArray(a)&&a.length===b.length&&a.every((x,i)=>x===b[i]):a===b;
+function isRight(q,a){if(a==null)return false;if(q.t==='T')return same([...a].sort(),q.a);return same(a,q.a)}
+function answered(q,a){if(a==null)return false;if(q.t==='S')return true;if(q.t==='T')return a.length===2;return a.every(x=>x!=null)}
+function grade(day,answers,secs){
+  const p=P[day-1];let n=0;const dom={},obj={};
+  p.q.forEach((q,i)=>{const ok=isRight(q,answers[i]);n+=ok;const k=q.o[0];dom[k]=dom[k]||[0,0];dom[k][0]+=ok;dom[k][1]++;obj[q.o]=obj[q.o]||[0,0];obj[q.o][0]+=ok;obj[q.o][1]++});
+  return {at:Date.now(),score:n,total:p.q.length,secs:Math.round(secs),answers,dom,obj};
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=location.hash.slice(1), m=/^day-(\d+)(-results)?$/.exec(h);
+  clearInterval(tick);
+  if(m&&P[m[1]-1]){cur.day=+m[1];if(m[2])return results();return exam()}
+  home();
+}
+window.addEventListener('hashchange',route);
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+function render(){route()}
+
+/* ---------- home ---------- */
+function home(){
+  const core=P.filter(p=>!p.adv),adv=P.filter(p=>p.adv),done=P.filter(p=>rec(p.day).attempts.length),doneC=core.filter(p=>rec(p.day).attempts.length).length,doneA=adv.filter(p=>rec(p.day).attempts.length).length;
+  const last=done.map(p=>{const a=rec(p.day).attempts;return a[a.length-1]});
+  const avg=last.length?Math.round(last.reduce((s,a)=>s+pct(a.score,a.total),0)/last.length):0;
+  const best=done.length?Math.max(...done.map(p=>Math.max(...rec(p.day).attempts.map(a=>pct(a.score,a.total))))):0;
+  const objs={};last.forEach(a=>Object.entries(a.obj||{}).forEach(([o,v])=>{objs[o]=objs[o]||[0,0];objs[o][0]+=v[0];objs[o][1]+=v[1]}));
+  const ch={};P.forEach(p=>p.q.forEach(q=>ch[q.o]=q.c));
+  const weak=Object.entries(objs).filter(([o,v])=>v[0]<v[1]).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).slice(0,8);
+  const next=P.find(p=>!rec(p.day).attempts.length);
+  app.innerHTML=`<div class="wrap"><div class="top"><h1>Revit ACP practice exams</h1>
+  <p class="mute" style="max-width:62ch;margin:0">The 30 core papers and the 15-day advanced series from your PDFs. Answer, submit, and every question is marked with the right answer and the reason. Your answers are saved as you go.</p>
+  <div class="stats"><div class="stat"><b>${doneC}/${core.length}</b><span>core papers done</span></div><div class="stat"><b>${doneA}/${adv.length}</b><span>advanced papers done</span></div><div class="stat"><b>${done.length?avg+'%':'–'}</b><span>average, latest tries</span></div><div class="stat"><b>${done.length?best+'%':'–'}</b><span>best paper</span></div><div class="stat"><b>${PASS}%</b><span>target per paper</span></div></div>
+  ${next?`<button class="btn pri" style="margin-top:12px" data-go="day-${next.day}">${rec(next.day).draft?'Continue':'Start'} Day ${next.day}</button>`:''}</div>
+  ${[['Core series · Days 1–30',core,''],['Advanced series · Days 31–45',adv,'Harder than the exam on purpose: multi-step scenarios, calculations and more select-two questions. Take these after the core papers.']].map(([h,list,sub])=>`<div class="sheet"><h2>${h}</h2>${sub?`<p class="mute" style="margin:-4px 0 14px;font-size:15px">${sub}</p>`:''}<div class="grid">${list.map(p=>{const r=rec(p.day),a=r.attempts[r.attempts.length-1],sc=a?pct(a.score,a.total):0;
+    return `<button class="tile" data-go="day-${p.day}${a&&!r.draft?'-results':''}"><span class="d"><span class="bub ${a?'done':r.draft?'prog':''}">${a?'✓':r.draft?'…':''}</span>Day ${p.day}</span><span class="f">${esc(p.focus)} · ${p.q.length} Qs</span><span class="s">${a?sc+'% · '+a.score+'/'+a.total+(r.attempts.length>1?' · '+r.attempts.length+' tries':''):r.draft?'In progress':'Not started'}</span><span class="meter"><i class="${a?(sc>=PASS?'ok':'bad'):''}" style="width:${a?sc:(r.draft?pct(r.draft.answers.filter(x=>x!=null).length,p.q.length):0)}%"></i></span></button>`}).join('')}</div></div>`).join('')}
+  <div class="sheet"><h2>Objectives to revise</h2>${weak.length?`<table class="weak"><thead><tr><th>Objective</th><th>Domain</th><th class="n">Correct</th><th class="n">Book</th></tr></thead><tbody>${weak.map(([o,v])=>`<tr><td><b>${esc(o)}</b></td><td>${DN[o[0]]}</td><td class="n">${v[0]}/${v[1]}</td><td class="n">Ch ${esc(ch[o])}</td></tr>`).join('')}</tbody></table>`:'<p class="mute" style="margin:0">Submit a paper and the objectives you miss will be listed here, with the chapter to re-read.</p>'}</div>
+  <p class="note">Progress is saved on this device. <button class="btn" data-act="backup" style="min-height:36px;margin:6px 6px 0 0">Download backup</button><label class="btn" style="min-height:36px;display:inline-flex;align-items:center;margin-top:6px">Restore backup<input type="file" accept=".json,application/json" id="restore" hidden></label><span id="bmsg" style="margin-left:8px"></span></p></div>`;
+}
+
+/* ---------- exam ---------- */
+function draft(){const r=rec(cur.day);if(!r.draft)r.draft={answers:P[cur.day-1].q.map(()=>null),marked:[],secs:0,i:0};return r.draft}
+function exam(){
+  const p=P[cur.day-1], d=draft(); cur.i=Math.min(d.i||0,p.q.length-1);
+  app.innerHTML=`<div class="bar"><div class="wrap"><button class="btn" data-go="home">← Papers</button><span class="t">Day ${p.day} · ${p.adv?'Advanced paper':'Practice paper'}</span><span class="clock" id="clock"></span><button class="btn pri" data-act="submit">Submit</button></div></div>
+  <div class="wrap"><div class="nav" id="nav"></div><div class="legend"><span>● answered</span><span style="color:var(--warn)">● marked for review</span><span id="cnt"></span></div><div class="sheet" id="card"></div>
+  <div class="acts"><button class="btn" data-act="prev">← Previous</button><button class="btn mkbtn" data-act="mark" id="mk">Mark for review</button><button class="btn sp" data-act="next">Next →</button></div></div><div id="dlg"></div>`;
+  drawQ();
+  const clock=document.getElementById('clock');
+  const tickFn=()=>{d.secs+=1;const left=LIMIT-d.secs;clock.textContent=left>=0?fmt(left)+' left':'Time up +'+fmt(-left);clock.classList.toggle('over',left<0);if(d.secs%15===0)save(cur.day)};
+  clock.textContent=fmt(LIMIT-d.secs)+' left';tick=setInterval(tickFn,1000);
+}
+function drawQ(){
+  const p=P[cur.day-1], d=draft(), q=p.q[cur.i], a=d.answers[cur.i];
+  d.i=cur.i;
+  document.getElementById('nav').innerHTML=p.q.map((x,i)=>`<button data-q="${i}" class="${answered(x,d.answers[i])?'ans':''} ${d.marked.includes(i)?'mk':''} ${i===cur.i?'cur':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+  document.getElementById('cnt').textContent=`${d.answers.filter((x,i)=>answered(p.q[i],x)).length} of ${p.q.length} answered`;
+  document.getElementById('mk').classList.toggle('on',d.marked.includes(cur.i));
+  document.getElementById('card').innerHTML=qHTML(q,a,null,cur.i);
+}
+function qHTML(q,a,show,i){
+  const hint={S:'Select one',T:'Select two',M:'Match each item',O:'Put the steps in order'}[q.t];
+  let h=`<p class="q">${i+1}. ${esc(q.s)}</p><div class="qmeta">${hint}${show?` · Objective ${esc(q.o)} · Book chapter ${esc(q.c)}`:''}</div>`;
+  if(q.t==='S'||q.t==='T'){
+    const sel=q.t==='S'?(a==null?[]:[a]):(a||[]), right=q.t==='S'?[q.a]:q.a;
+    h+=`<div class="opts">${q.x.map((o,k)=>{let c=sel.includes(k)?'on':'',tag='';
+      if(show){if(right.includes(k)){c='good';tag='Correct answer'}else if(sel.includes(k)){c='wrong';tag='Your answer'}if(right.includes(k)&&sel.includes(k))tag='Your answer ✓'}
+      return `<button class="opt ${q.t==='T'?'sq':''} ${c}" ${show?'disabled':''} data-opt="${k}"><span class="k">${L[k]}</span><span>${esc(o)}</span>${tag?`<span class="tag">${tag}</span>`:''}</button>`}).join('')}</div>`;
+  }else if(q.t==='M'){
+    h+=`<div class="bank">${q.x.map((o,k)=>`<div><b>${L[k]}.</b> ${esc(o)}</div>`).join('')}</div>`+q.l.map((l,k)=>{const v=a?a[k]:null,ok=show&&v===q.a[k];
+      return `<div class="pair"><span><b>${k+1}.</b> ${esc(l)}</span><span><select data-slot="${k}" ${show?'disabled':''} class="${show?(ok?'good':'wrong'):''}" aria-label="Match for ${esc(l)}"><option value="">Choose…</option>${q.x.map((o,j)=>`<option value="${j}" ${v===j?'selected':''}>${L[j]}. ${esc(o)}</option>`).join('')}</select>${show&&!ok?`<div class="tag" style="color:var(--ok);font-size:14px;margin-top:4px">Correct: ${L[q.a[k]]}. ${esc(q.x[q.a[k]])}</div>`:''}</span></div>`}).join('');
+  }else{
+    h+=`<div class="bank">${q.x.map((o,k)=>`<div><b>${L[k]}.</b> ${esc(o)}</div>`).join('')}</div>`+[0,1,2,3].map(k=>{const v=a?a[k]:null,ok=show&&v===q.a[k];
+      return `<div class="pair"><span><b>Step ${k+1}</b></span><span><select data-slot="${k}" ${show?'disabled':''} class="${show?(ok?'good':'wrong'):''}" aria-label="Step ${k+1}"><option value="">Choose…</option>${q.x.map((o,j)=>`<option value="${j}" ${v===j?'selected':''}>${L[j]}. ${esc(o)}</option>`).join('')}</select>${show&&!ok?`<div class="tag" style="color:var(--ok);font-size:14px;margin-top:4px">Correct: ${L[q.a[k]]}. ${esc(q.x[q.a[k]])}</div>`:''}</span></div>`}).join('');
+  }
+  if(show)h+=`<div class="why"><b>${show==='ok'?'Correct.':'Incorrect.'}</b> ${esc(q.e)}</div>`;
+  return h;
+}
+function setAns(v){const d=draft();d.answers[cur.i]=v;save(cur.day);drawQ()}
+function openSubmit(){
+  const p=P[cur.day-1],d=draft(),un=p.q.filter((q,i)=>!answered(q,d.answers[i])).length,mk=d.marked.length;
+  document.getElementById('dlg').innerHTML=`<div class="dlg" data-act="close"><div class="sheet" role="dialog" aria-modal="true"><h2>Submit Day ${p.day}?</h2><p>${un?`<b>${un} unanswered</b> question${un>1?'s':''} will be marked wrong.`:'All questions answered.'}${mk?` ${mk} marked for review.`:''}</p><div class="acts" style="margin:16px 0 0"><button class="btn" data-act="close">Keep working</button><button class="btn pri sp" data-act="confirm">Submit and mark</button></div></div></div>`;
+}
+function submit(){
+  const r=rec(cur.day),d=draft();
+  r.attempts.push(grade(cur.day,d.answers,d.secs));r.draft=null;save(cur.day);clearInterval(tick);go('day-'+cur.day+'-results');
+}
+
+/* ---------- results ---------- */
+function results(){
+  const p=P[cur.day-1],r=rec(cur.day);
+  if(!r.attempts.length)return go('day-'+cur.day);
+  const at=r.attempts[r.attempts.length-1],sc=pct(at.score,at.total),C=2*Math.PI*62;
+  const list=p.q.map((q,i)=>({q,i,ok:isRight(q,at.answers[i])})).filter(x=>cur.filter==='all'||(cur.filter==='wrong'?!x.ok:x.ok));
+  app.innerHTML=`<div class="bar"><div class="wrap"><button class="btn" data-go="home">← Papers</button><span class="t">Day ${p.day} · Results</span><button class="btn pri" data-act="retake">${r.draft?'Continue retake':'Retake'}</button></div></div>
+  <div class="wrap"><div class="sheet score"><svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="14"/>${sc?`<circle cx="75" cy="75" r="62" fill="none" stroke="${sc>=PASS?'var(--ok)':'var(--bad)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*sc/100} ${C}" transform="rotate(-90 75 75)"/>`:''}</svg>
+  <div><div class="big">${sc}%</div><div class="verdict" style="color:${sc>=PASS?'var(--ok)':'var(--bad)'}">${at.score} of ${at.total} correct · ${sc>=PASS?'On target':'Below the 80% target'}</div><div class="mute">Time ${fmt(at.secs)} of 60:00 · ${new Date(at.at).toLocaleString()}</div>
+  ${r.attempts.length>1?`<div class="hist">Earlier tries: ${r.attempts.slice(0,-1).map(x=>pct(x.score,x.total)+'%').join(', ')}</div>`:''}</div></div>
+  <div class="sheet"><h2>By domain</h2><div class="doms">${Object.keys(DN).filter(k=>at.dom[k]).map(k=>{const v=at.dom[k],x=pct(v[0],v[1]);return `<div class="dom"><span>${DN[k]}</span><span class="meter m" style="height:10px;margin:0"><i class="${x>=PASS?'ok':'bad'}" style="width:${x}%"></i></span><span class="n">${v[0]}/${v[1]}</span></div>`}).join('')}</div></div>
+  <div class="tabs">${[['all','All questions'],['wrong','Incorrect ('+(at.total-at.score)+')'],['right','Correct ('+at.score+')']].map(([k,t])=>`<button data-filter="${k}" class="${cur.filter===k?'on':''}">${t}</button>`).join('')}</div>
+  ${list.map(x=>`<div class="sheet rev ${x.ok?'':'x'}">${qHTML(x.q,at.answers[x.i],x.ok?'ok':'bad',x.i)}</div>`).join('')||'<p class="mute">Nothing here.</p>'}
+  <div class="acts"><button class="btn" data-go="home">Back to papers</button>${cur.day<P.length?`<button class="btn pri sp" data-go="day-${cur.day+1}${rec(cur.day+1).attempts.length&&!rec(cur.day+1).draft?'-results':''}">Day ${cur.day+1} →</button>`:''}</div></div>`;
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);window.scrollTo(0,0);return}
+  const f=e.target.closest('[data-filter]');if(f){cur.filter=f.dataset.filter;results();return}
+  const n=e.target.closest('[data-q]');if(n){cur.i=+n.dataset.q;drawQ();return}
+  const o=e.target.closest('[data-opt]');
+  if(o&&!o.disabled){const q=P[cur.day-1].q[cur.i],k=+o.dataset.opt,a=draft().answers[cur.i];
+    if(q.t==='S')setAns(a===k?null:k);
+    else{let s=a?[...a]:[];s=s.includes(k)?s.filter(x=>x!==k):s.length<2?[...s,k]:[s[1],k];setAns(s.length?s:null)}return}
+  const act=e.target.closest('[data-act]');if(!act)return;
+  const t=act.dataset.act, p=P[cur.day-1];
+  if(t==='close'&&e.target!==act)return;
+  if(t==='prev'&&cur.i>0){cur.i--;drawQ()}
+  if(t==='next'&&cur.i<p.q.length-1){cur.i++;drawQ()}
+  if(t==='mark'){const d=draft();d.marked=d.marked.includes(cur.i)?d.marked.filter(x=>x!==cur.i):[...d.marked,cur.i];save(cur.day);drawQ()}
+  if(t==='submit')openSubmit();
+  if(t==='close')document.getElementById('dlg').innerHTML='';
+  if(t==='confirm')submit();
+  if(t==='retake'){cur.filter='all';go('day-'+cur.day)}
+  if(t==='backup'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='revit-exam-progress-'+new Date().toLocaleDateString('en-CA')+'.json';document.body.appendChild(a);a.click();a.remove()}
+});
+app.addEventListener('change',e=>{
+  if(e.target.id==='restore'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!j||typeof j!=='object')throw 0;S=j;lsSet('acp-sim',S);home();document.getElementById('bmsg').textContent='Progress restored.'}).catch(()=>{document.getElementById('bmsg').textContent='That file is not a valid backup.'});return}
+  const s=e.target.closest('select[data-slot]');if(!s)return;
+  const q=P[cur.day-1].q[cur.i],a=draft().answers[cur.i]?[...draft().answers[cur.i]]:[null,null,null,null];
+  a[+s.dataset.slot]=s.value===''?null:+s.value;setAns(a.every(x=>x==null)?null:a);
+});
+document.addEventListener('keydown',e=>{
+  if(!/^day-\d+$/.test(location.hash.slice(1))||e.target.closest('select'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();app.querySelector('[data-act=next]')?.click()}
+  if(e.key==='ArrowLeft'){e.preventDefault();app.querySelector('[data-act=prev]')?.click()}
+});
+
+/* ---------- start ---------- */
+S=lsGet('acp-sim')||{};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+Promise.all([fetch('papers.json').then(r=>r.json()),fetch('hard.json').then(r=>r.json())]).then(([a,b])=>{P=a.concat(b);route()}).catch(()=>{app.innerHTML='<div class="wrap"><h1>Could not load the papers</h1><p class="mute">Reload the page to try again.</p></div>'});
+}
+</script>
+</body>
+</html>
